@@ -1,7 +1,17 @@
 name = "site-dam"
 main = "worker.js"
 compatibility_date = "2025-12-04"
-assets = { directory = "dist" }
+workers_dev = false
+preview_urls = false
+
+# binding = "ASSETS" is required: worker.js falls back to env.ASSETS.fetch(),
+# which was undefined and crashed on every path not found in dist/.
+# SPA mode serves index.html for page loads like /arte or /fotos without
+# invoking the Worker.
+[assets]
+directory = "dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
 
 [[routes]]
 pattern = "art.darioarzaba.com"
@@ -11,3 +21,7 @@ custom_domain = true
 binding = "PAINTINGS_BUCKET"
 bucket_name = "dam-data"
 preview_bucket_name = "dam-data"
+
+[observability.logs]
+enabled = false
+invocation_logs = true
