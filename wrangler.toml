@@ -23,5 +23,6 @@ bucket_name = "dam-data"
 preview_bucket_name = "dam-data"
 
 [observability.logs]
-enabled = false
+enabled = true
 invocation_logs = true
+persist = true
