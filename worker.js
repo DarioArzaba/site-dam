@@ -97,6 +97,14 @@ export default {
       }
     }
 
+    // Real files in dist/ are served before the Worker runs, so any path
+    // with an extension that reaches this point doesn't exist. Return a real
+    // 404 instead of the SPA fallback (index.html with 200) for bot probes
+    // like /package.json or /backup.zip.
+    if (/\.[a-z0-9]+$/i.test(path)) {
+      return new Response('Not found', { status: 404 });
+    }
+
     // Serve static assets from dist directory
     return env.ASSETS.fetch(request);
   },
